@@ -1,0 +1,26 @@
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-heading {
+  max-width: 22ch;
+  color: var(--color-white);
+  margin-bottom: var(--space-4);
+}
+
+.contact-desc {
+  max-width: 56ch;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: var(--space-5);
+}
+
+.contact-btn-wrapper {
+  margin-top: 12px;
+}
+
+.contact-btn {
+  font-size: clamp(15px, 1.4vw, 19px);
+  padding: 14px 24px;
+}

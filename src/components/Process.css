@@ -1,0 +1,77 @@
+.process-heading {
+  max-width: none;
+  margin-bottom: var(--space-6);
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-top: var(--space-5);
+}
+
+.process-step {
+  border-top: 5px solid var(--step-color, var(--color-blue));
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.step-num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 52px);
+  color: var(--step-color, var(--color-blue));
+  line-height: 1;
+  display: block;
+}
+
+.step-title {
+  font-family: var(--font-heading);
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 14px 0 8px;
+  color: var(--color-ink);
+}
+
+.step-desc {
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.step-output {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.step-output-label {
+  font-family: var(--font-body);
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-blue);
+  letter-spacing: 0.06em;
+}
+
+.step-output-val {
+  font-weight: 600;
+  font-size: clamp(14px, 1.25vw, 17px);
+  color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .process-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

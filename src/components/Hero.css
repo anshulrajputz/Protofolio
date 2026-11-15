@@ -1,0 +1,123 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, 100svh, 860px);
+  padding: clamp(100px, 12vh, 140px) var(--section-pad-h) clamp(64px, 8vh, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #101C36;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Full-bleed Grainient Wrapper */
+.hero-grainient-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-kicker);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DDE5FF;
+  margin-bottom: 20px;
+}
+
+.hero-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: var(--color-white);
+  margin: 0 0 28px 0;
+}
+
+.h1-line {
+  display: block;
+}
+
+.hero-rule {
+  width: 96px;
+  height: 5px;
+  background-color: var(--color-blue);
+  margin-bottom: 28px;
+}
+
+.hero-taglines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-tagline-p {
+  font-family: var(--font-body);
+  font-size: clamp(20px, 2.3vw, 30px);
+  color: #D5DDF5;
+  line-height: 1.45;
+  max-width: 32ch;
+}
+
+.hero-meta {
+  margin-top: 28px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: #DDE5FF;
+  opacity: 0.9;
+}
+
+.hero-cta-wrapper {
+  margin-top: 36px;
+}
+
+.hero-btn {
+  font-size: clamp(15px, 1.4vw, 18px);
+  padding: 14px 22px;
+}
+
+.hero-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    padding-top: 100px;
+    padding-bottom: 72px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero-right {
+    justify-content: flex-start;
+  }
+}

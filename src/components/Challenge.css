@@ -1,0 +1,75 @@
+.challenge-heading {
+  max-width: 30ch;
+  margin-bottom: var(--space-6);
+}
+
+.challenge-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.challenge-card {
+  padding: 36px 40px;
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.challenge-card.card-a {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+}
+
+.challenge-card.card-b {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 0;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 1.9vw, 26px);
+  margin-bottom: var(--space-3);
+}
+
+.card-title.muted {
+  color: var(--color-muted);
+}
+
+.card-title.white {
+  color: var(--color-white);
+}
+
+.challenge-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.challenge-item {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+
+.card-a .challenge-item {
+  color: var(--color-ink);
+}
+
+.card-b .challenge-item {
+  color: #D6D6D6;
+}
+
+@media (max-width: 900px) {
+  .challenge-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .challenge-card {
+    padding: 28px 24px;
+  }
+}

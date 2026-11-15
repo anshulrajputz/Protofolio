@@ -1,0 +1,57 @@
+.phase-slide {
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-watermark {
+  position: absolute;
+  right: 0;
+  top: -10px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 1;
+  color: #222222;
+  user-select: none;
+  pointer-events: none;
+}
+
+.phase-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-white);
+  letter-spacing: -0.025em;
+  margin: 6px 0 24px;
+}
+
+.phase-desc {
+  font-size: clamp(20px, 2.3vw, 30px);
+  color: #C9D3F0;
+  line-height: 1.45;
+  max-width: 32ch;
+}
+
+.phase-pills {
+  display: flex;
+  gap: 12px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.phase-pill {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-size: clamp(14px, 1.3vw, 18px);
+}

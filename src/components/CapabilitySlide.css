@@ -1,0 +1,124 @@
+.cap-slide {
+  padding: 0;
+  background-color: var(--color-white);
+}
+
+.cap-container {
+  display: flex;
+  width: 100%;
+  min-height: clamp(560px, 56.25vw, 820px);
+  align-items: stretch;
+}
+
+/* Left Column: Black #000 */
+.cap-left {
+  flex: 0 0 42%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 72px 5% 96px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.cap-kicker {
+  color: #7B96F5;
+  margin-bottom: var(--space-2);
+}
+
+.cap-title {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.9vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-white);
+  margin-bottom: 24px;
+}
+
+.cap-meta-block {
+  margin-top: 14px;
+}
+
+.cap-sublabel {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 600;
+  color: #7B96F5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.cap-meta-text {
+  font-size: var(--text-body);
+  color: #E3E9FA;
+  line-height: 1.45;
+}
+
+/* Right Column: White #FFF */
+.cap-right {
+  flex: 1;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  padding: 72px 7% 96px 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.cap-deliver-kicker {
+  color: var(--color-blue);
+  margin-bottom: 28px;
+}
+
+.cap-deliverables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 36px;
+}
+
+.cap-deliverables.single-col {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cap-deliverable-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deliverable-title {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.deliverable-desc {
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .cap-container {
+    flex-direction: column;
+  }
+
+  .cap-left {
+    flex: none;
+    padding: 56px 7%;
+  }
+
+  .cap-right {
+    padding: 48px 7% 72px;
+  }
+
+  .cap-deliverables {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,98 @@
+.who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.who-heading {
+  margin-bottom: var(--space-4);
+}
+
+.who-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.who-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flow Node Graphics */
+.who-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.flow-node {
+  flex: 1;
+  max-width: 120px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(13px, 1.25vw, 17px);
+  text-align: center;
+  padding: 8px;
+}
+
+.flow-node-1 {
+  background-color: #1B2A52;
+}
+
+.flow-node-2 {
+  background-color: var(--color-blue);
+}
+
+.flow-node-3 {
+  background-color: var(--color-black);
+}
+
+.flow-arrow {
+  color: var(--color-blue);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Feature Points */
+.who-points {
+  display: flex;
+  flex-direction: column;
+}
+
+.who-point {
+  border-top: 1px solid var(--color-line);
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.who-point-title {
+  color: var(--color-blue);
+  font-weight: 600;
+  font-size: var(--text-body);
+}
+
+.who-point-desc {
+  color: var(--color-ink);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 900px) {
+  .who-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .flow-node {
+    max-width: 100px;
+  }
+}
