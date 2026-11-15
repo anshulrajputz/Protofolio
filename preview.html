@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Growth X Factor | Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #3461F5;
+      --black: #000000;
+      --white: #FFFFFF;
+      --ink: #101C36;
+      --muted: #566079;
+      --line: #E3E3E3;
+      --text-on-black: #BDBDBD;
+      --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #000; color: #fff; font-family: var(--font-body); }
+
+    /* Navbar */
+    .nav-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      width: 100%;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1280px;
+      height: 80px;
+      margin: 0 auto;
+      padding: 0 7%;
+    }
+    .nav-col-left {
+      flex: 1 1 0%;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .nav-wordmark {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links-desktop {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links-desktop a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #E6EAFF;
+      text-decoration: none;
+    }
+    .nav-links-desktop a:hover { color: #fff; }
+    .nav-col-right {
+      flex: 1 1 0%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-contact {
+      background: #fff;
+      color: #000;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 7% 80px;
+      overflow: hidden;
+      background: #101C36;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(55deg, #0013ff 0%, #0b206a 30%, #383ef3 60%, #101fff 80%, #2c2ef9 100%);
+      background-size: 200% 200%;
+      animation: flow 10s ease infinite alternate;
+      z-index: 0;
+    }
+    @keyframes flow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 1280px;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DDE5FF;
+      margin-bottom: 20px;
+    }
+    .hero-h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 800;
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .hero-rule {
+      width: 96px; height: 5px; background: #3461F5; margin-bottom: 24px;
+    }
+    .hero-taglines p {
+      font-size: clamp(20px, 2.3vw, 30px);
+      color: #D5DDF5;
+      line-height: 1.45;
+    }
+    .hero-meta {
+      margin-top: 24px;
+      font-size: 16px;
+      color: #DDE5FF;
+    }
+    .hero-btn {
+      display: inline-block;
+      margin-top: 32px;
+      background: #fff;
+      color: #000;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* SVG Chart */
+    .gxc { width: 100%; max-width: 440px; height: auto; }
+    .gxc .bar {
+      transform-box: fill-box; transform-origin: 50% 100%;
+      animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .gxc .b2 { animation-delay: 0.15s; }
+    .gxc .b3 { animation-delay: 0.3s; }
+    .gxc .b4 { animation-delay: 0.45s; }
+    .gxc .b5 { animation-delay: 0.6s; }
+    .gxc .trend {
+      stroke-dasharray: 1; stroke-dashoffset: 1;
+      animation: draw 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 1s both;
+    }
+    .gxc .head {
+      transform-box: fill-box; transform-origin: 100% 50%;
+      animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 2.35s both;
+    }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    @media (max-width: 1024px) {
+      .nav-links-desktop { display: none; }
+      .hero-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-header">
+    <nav class="nav-container">
+      <div class="nav-col-left">
+        <a href="#top" class="nav-wordmark">GROWTH X FACTOR</a>
+      </div>
+      <ul class="nav-links-desktop">
+        <li><a href="#challenge">Challenge</a></li>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#model">Growth model</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#why">Why us</a></li>
+      </ul>
+      <div class="nav-col-right">
+        <a href="#contact" class="btn-contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section" id="top">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div>
+          <p class="hero-eyebrow">Integrated Business Development &amp; Growth Execution Agency</p>
+          <h1 class="hero-h1">GROWTH<br>X FACTOR</h1>
+          <div class="hero-rule"></div>
+          <div class="hero-taglines">
+            <p>From Ideas to Execution.</p>
+            <p>From Execution to Growth.</p>
+          </div>
+          <p class="hero-meta">Agency Portfolio • India-wide operations</p>
+          <a href="#contact" class="hero-btn">Discuss your business goals</a>
+        </div>
+        <div>
+          <svg class="gxc" viewBox="56 24 548 572">
+            <rect class="bar b1" x="76" y="484" width="78" height="96" rx="8" fill="#fff" fill-opacity="0.25"/>
+            <rect class="bar b2" x="182" y="392" width="78" height="188" rx="8" fill="#fff" fill-opacity="0.4"/>
+            <rect class="bar b3" x="290" y="300" width="78" height="280" rx="8" fill="#fff" fill-opacity="0.55"/>
+            <rect class="bar b4" x="396" y="206" width="78" height="374" rx="8" fill="#fff" fill-opacity="0.75"/>
+            <rect class="bar b5" x="504" y="114" width="78" height="466" rx="8" fill="#fff"/>
+            <path class="trend" pathLength="1" d="M100 428 C195 350 265 275 340 232 C415 189 460 112 536 50" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(556 34) rotate(-39.2)"><path class="head" d="M0 0 L-40 -21 L-31 0 L-40 21 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

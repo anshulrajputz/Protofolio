@@ -10,7 +10,6 @@
 }
 
 .nav-container {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,12 +19,19 @@
   margin: 0 auto;
   padding: 0 var(--section-pad-h);
   box-sizing: border-box;
+  position: relative;
 }
 
-/* Left: Wordmark */
+/* 1. Left: Wordmark */
+.nav-col-left {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
 .nav-wordmark {
-  flex-shrink: 0;
-  z-index: 2;
   font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 700;
@@ -40,19 +46,17 @@
   outline-offset: 4px;
 }
 
-/* Center: Nav Links (dead-center on the navbar) */
+/* 2. Center: Nav Links */
 .nav-links-desktop {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  margin: 0;
+  gap: clamp(14px, 1.8vw, 28px);
+  margin: 0 auto;
   padding: 0;
   list-style: none;
-  z-index: 1;
+  white-space: nowrap;
 }
 
 .nav-links-desktop a {
@@ -75,11 +79,13 @@
   border-radius: 4px;
 }
 
-/* Right: Button */
-.nav-cta-desktop {
-  flex-shrink: 0;
-  margin-left: auto;
-  z-index: 2;
+/* 3. Right: Button */
+.nav-col-right {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
 }
 
 .nav-contact-btn {
@@ -87,21 +93,9 @@
   font-weight: 600;
 }
 
-/* Intermediate screen adjustments (900px - 1100px) */
-@media (max-width: 1100px) and (min-width: 901px) {
-  .nav-links-desktop {
-    gap: 18px;
-  }
-  .nav-links-desktop a {
-    font-size: 14px;
-  }
-}
-
-/* Mobile Toggle (< 900px) */
+/* Mobile Toggle (< 1024px) */
 .nav-mobile-toggle {
   display: none;
-  margin-left: auto;
-  z-index: 2;
   width: 44px;
   height: 44px;
   align-items: center;
@@ -228,9 +222,10 @@
   font-size: 18px;
 }
 
-@media (max-width: 900px) {
+/* Switch to mobile drawer on tablet & mobile (< 1024px) */
+@media (max-width: 1024px) {
   .nav-links-desktop,
-  .nav-cta-desktop {
+  .nav-contact-btn {
     display: none;
   }
   .nav-mobile-toggle {

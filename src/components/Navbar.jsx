@@ -78,12 +78,14 @@ export default function Navbar({ lenisRef }) {
   return (
     <header className="nav-header">
       <nav className="nav-container" aria-label="Main Navigation">
-        {/* Brand Wordmark (Left) */}
-        <a href={nav.brandHref} className="nav-wordmark" onClick={handleLinkClick}>
-          {nav.brand}
-        </a>
+        {/* 1. Left: Brand Wordmark */}
+        <div className="nav-col-left">
+          <a href={nav.brandHref} className="nav-wordmark" onClick={handleLinkClick}>
+            {nav.brand}
+          </a>
+        </div>
 
-        {/* Desktop Links (Centered) */}
+        {/* 2. Center: Desktop Nav Links */}
         <ul className="nav-links-desktop">
           {nav.links.map((link) => (
             <li key={link.href}>
@@ -92,27 +94,26 @@ export default function Navbar({ lenisRef }) {
           ))}
         </ul>
 
-        {/* Desktop Contact CTA (Right) */}
-        <div className="nav-cta-desktop">
+        {/* 3. Right: Desktop CTA & Mobile Toggle */}
+        <div className="nav-col-right">
           <a href={nav.contact.href} className="btn btn-white nav-contact-btn">
             {nav.contact.label}
           </a>
+
+          <button
+            ref={toggleBtnRef}
+            type="button"
+            className="nav-mobile-toggle"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav-overlay"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <span className={`toggle-icon ${isOpen ? 'open' : ''}`} />
+          </button>
         </div>
 
-        {/* Mobile Menu Button (< 900px) */}
-        <button
-          ref={toggleBtnRef}
-          type="button"
-          className="nav-mobile-toggle"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav-overlay"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <span className={`toggle-icon ${isOpen ? 'open' : ''}`} />
-        </button>
-
-        {/* Full-Screen Black Mobile Overlay (< 900px) */}
+        {/* Full-Screen Black Mobile Overlay (< 1024px) */}
         {isOpen && (
           <div
             id="mobile-nav-overlay"
