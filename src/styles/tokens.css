@@ -1,27 +1,31 @@
 :root {
-  /* Color Palette */
-  --color-blue: #3461F5;
-  --color-black: #000000;
+  /* Brand Colors */
+  --color-brand: #1A56DB;
+  --color-brand-dark: #1240A8;
+  --color-brand-light: #EEF3FF;
+  --color-accent: #0EA271;
+
+  --color-black: #0B0D12;
   --color-white: #FFFFFF;
-  --color-ink: #101C36;
-  --color-muted: #566079;
-  --color-line: #E3E3E3;
-  --color-text-on-black: #BDBDBD;
-  --color-dark-border: #2A2A2A;
+  --color-ink: #111827;
+  --color-muted: #6B7280;
+  --color-subtle: #9CA3AF;
+  --color-line: #E5E7EB;
+  --color-surface: #F9FAFB;
 
   /* Typography */
   --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 
   /* Fluid Font Sizes */
-  --text-h1: clamp(52px, 8.2vw, 116px);
-  --text-h2: clamp(28px, 3.6vw, 50px);
-  --text-h3: clamp(18px, 1.9vw, 26px);
-  --text-body: clamp(16px, 1.45vw, 20px);
-  --text-kicker: clamp(13px, 1.15vw, 16px);
-  --text-small: clamp(14px, 1.25vw, 17px);
+  --text-hero: clamp(40px, 6vw, 80px);
+  --text-h2: clamp(26px, 3.2vw, 44px);
+  --text-h3: clamp(17px, 1.6vw, 22px);
+  --text-body: clamp(15px, 1.3vw, 18px);
+  --text-small: clamp(13px, 1.1vw, 15px);
+  --text-kicker: clamp(11px, 0.9vw, 13px);
 
-  /* Spacing (8px Grid) */
+  /* Spacing */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -31,20 +35,15 @@
   --space-8: 64px;
   --space-10: 80px;
   --space-12: 96px;
-  --space-15: 120px;
 
   /* Layout */
-  --section-pad-v: clamp(64px, 8vw, 120px);
-  --section-pad-h: 7%;
-  --content-max-width: 1280px;
+  --section-pad: clamp(64px, 8vw, 112px);
+  --gutter: clamp(20px, 6vw, 80px);
+  --max-w: 1180px;
 
-  /* Buttons & Radii */
-  --radius-button: 8px;
-  --radius-card: 14px;
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
   --radius-pill: 9999px;
-  --button-padding: 12px 16px;
-
-  /* Focus Ring */
-  --focus-ring: 3px solid #3461F5;
-  --focus-ring-white: 3px solid #FFFFFF;
 }

@@ -1,164 +1,62 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { nav } from '../data/content';
+import { useState, useEffect } from 'react';
 import './Navbar.css';
 
-export default function Navbar({ lenisRef }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const overlayRef = useRef(null);
-  const toggleBtnRef = useRef(null);
+const WA_LINK = 'https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20discuss%20my%20requirement';
 
-  // Body scroll lock via Lenis and overflow
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    const lenis = lenisRef?.current;
-    if (isOpen) {
-      if (lenis) lenis.stop();
-      document.body.style.overflow = 'hidden';
-    } else {
-      if (lenis) lenis.start();
-      document.body.style.overflow = '';
-    }
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    return () => {
-      if (lenis) lenis.start();
-      document.body.style.overflow = '';
-    };
-  }, [isOpen, lenisRef]);
-
-  // Handle ESC key to close overlay
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
-        toggleBtnRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
-
-  // Focus trap within open overlay
-  useEffect(() => {
-    if (!isOpen || !overlayRef.current) return;
-
-    const focusableElements = overlayRef.current.querySelectorAll(
-      'a[href], button:not([disabled])'
-    );
-    if (!focusableElements.length) return;
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    firstElement.focus();
-
-    const handleTrap = (e) => {
-      if (e.key !== 'Tab') return;
-
-      if (e.shiftKey) {
-        if (document.activeElement === firstElement) {
-          e.preventDefault();
-          lastElement.focus();
-        }
-      } else {
-        if (document.activeElement === lastElement) {
-          e.preventDefault();
-          firstElement.focus();
-        }
-      }
-    };
-
-    const overlay = overlayRef.current;
-    overlay.addEventListener('keydown', handleTrap);
-    return () => overlay.removeEventListener('keydown', handleTrap);
-  }, [isOpen]);
-
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="nav-header">
-      <nav className="nav-container" aria-label="Main Navigation">
-        {/* 1. Left: Brand Wordmark */}
-        <div className="nav-col-left">
-          <a href={nav.brandHref} className="nav-wordmark" onClick={handleLinkClick}>
-            {nav.brand}
+    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} role="banner">
+      <div className="navbar__inner container">
+        {/* Wordmark Logo */}
+        <a href="#hero" className="navbar__logo" aria-label="Growth X Factor – Home">
+          <span className="logo__growth">Growth</span>
+          <span className="logo__x"> X </span>
+          <span className="logo__factor">Factor</span>
+        </a>
+
+        <nav className={`navbar__nav${menuOpen ? ' navbar__nav--open' : ''}`} aria-label="Main navigation">
+          <ul className="navbar__links" role="list">
+            {[
+              { label: 'Services', href: '#services' },
+              { label: 'Why Us', href: '#why-us' },
+              { label: 'How We Work', href: '#how-we-work' },
+              { label: 'About', href: '#about' },
+              { label: 'Contact', href: '#contact' },
+            ].map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} className="navbar__link" onClick={closeMenu}>{label}</a>
+              </li>
+            ))}
+          </ul>
+          <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--wa btn--sm" onClick={closeMenu}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.845L.057 23.882a.5.5 0 00.611.611l6.057-1.447A11.945 11.945 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0zm0 21.818a9.797 9.797 0 01-5.001-1.368l-.358-.213-3.712.886.9-3.608-.234-.371A9.773 9.773 0 012.182 12C2.182 6.577 6.577 2.182 12 2.182S21.818 6.577 21.818 12 17.423 21.818 12 21.818z"/>
+            </svg>
+            WhatsApp
           </a>
-        </div>
+        </nav>
 
-        {/* 2. Center: Desktop Nav Links */}
-        <ul className="nav-links-desktop">
-          {nav.links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-
-        {/* 3. Right: Desktop CTA & Mobile Toggle */}
-        <div className="nav-col-right">
-          <a href={nav.contact.href} className="btn btn-white nav-contact-btn">
-            {nav.contact.label}
-          </a>
-
-          <button
-            ref={toggleBtnRef}
-            type="button"
-            className="nav-mobile-toggle"
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav-overlay"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <span className={`toggle-icon ${isOpen ? 'open' : ''}`} />
-          </button>
-        </div>
-
-        {/* Full-Screen Black Mobile Overlay (< 1024px) */}
-        {isOpen && (
-          <div
-            id="mobile-nav-overlay"
-            ref={overlayRef}
-            className="mobile-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-          >
-            <div className="mobile-overlay-header">
-              <a href={nav.brandHref} className="nav-wordmark" onClick={handleLinkClick}>
-                {nav.brand}
-              </a>
-              <button
-                type="button"
-                className="mobile-close-btn"
-                aria-label="Close navigation menu"
-                onClick={() => setIsOpen(false)}
-              >
-                ✕
-              </button>
-            </div>
-
-            <ul className="mobile-links-list">
-              {nav.links.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} onClick={handleLinkClick}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mobile-overlay-footer">
-              <a
-                href={nav.contact.href}
-                className="btn btn-white mobile-contact-btn"
-                onClick={handleLinkClick}
-              >
-                {nav.contact.label}
-              </a>
-            </div>
-          </div>
-        )}
-      </nav>
+        <button
+          className={`navbar__burger${menuOpen ? ' navbar__burger--open' : ''}`}
+          onClick={() => setMenuOpen(o => !o)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation"
+        >
+          <span /><span /><span />
+        </button>
+      </div>
     </header>
   );
 }

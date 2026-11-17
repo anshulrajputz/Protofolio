@@ -1,128 +1,97 @@
-.footer-section {
-  background-color: var(--color-black);
-  color: var(--color-white);
-  padding: 80px var(--section-pad-h) 0;
-  box-sizing: border-box;
+.footer {
+  background: var(--color-black);
+  color: rgba(255,255,255,0.7);
+  padding-top: var(--space-10);
 }
 
-.footer-inner {
-  width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-}
-
-.footer-grid {
+.footer__inner {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1.2fr;
-  gap: 48px;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-wordmark {
+/* Logo in footer */
+.footer__logo {
   font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-white);
-  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  margin-bottom: var(--space-2);
 }
 
-.footer-wordmark:focus-visible {
-  outline: var(--focus-ring-white);
-  outline-offset: 4px;
-}
+.footer__logo .logo__growth { color: var(--color-white); }
+.footer__logo .logo__x      { color: var(--color-brand); }
+.footer__logo .logo__factor { color: var(--color-white); }
 
-.footer-desc {
-  margin-top: 16px;
-  max-width: 36ch;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-heading {
-  font-family: var(--font-body);
+.footer__tagline {
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #7B96F5;
-  margin-bottom: 18px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 4px;
 }
 
-.footer-links {
+.footer__sub-tagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-heading);
+}
+
+/* Nav */
+.footer__nav ul {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.footer-links a {
-  font-family: var(--font-body);
+.footer__link {
   font-size: 15px;
-  color: #D6D6D6;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: rgba(255,255,255,0.55);
+  transition: color 0.15s;
 }
+.footer__link:hover { color: var(--color-white); }
 
-.footer-links a:hover {
-  color: var(--color-white);
-  text-decoration: underline;
-}
-
-.footer-links a:focus-visible {
-  outline: var(--focus-ring-white);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Hairline separator only above bottom bar */
-.footer-bottom-bar {
+/* Social */
+.footer__social {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__social-link {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 64px;
-  padding: 24px 0 32px;
-  border-top: 1px solid var(--color-dark-border);
-  color: #8A8A8A;
-  font-size: 14px;
+  gap: 10px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  transition: color 0.15s;
 }
 
-.footer-back-to-top {
-  color: #8A8A8A;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.footer__social-link:hover { color: var(--color-white); }
+.footer__social-link--wa:hover { color: #25D366; }
+
+/* Bottom bar */
+.footer__bottom {
+  padding-block: var(--space-4);
 }
 
-.footer-back-to-top:hover {
-  color: var(--color-white);
+.footer__bottom p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
 }
 
-.footer-back-to-top:focus-visible {
-  outline: var(--focus-ring-white);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-@media (max-width: 900px) {
-  .footer-grid {
+@media (max-width: 700px) {
+  .footer__inner {
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: var(--space-6);
   }
+  .footer__brand { grid-column: 1 / -1; }
 }
 
-@media (max-width: 520px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
+@media (max-width: 420px) {
+  .footer__inner { grid-template-columns: 1fr; }
 }
